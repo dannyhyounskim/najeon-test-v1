@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #F5F0EB;
+  --cream-dark: #EDE7DF;
+  --black: #000000;
+  --charcoal: #1a1a1a;
+  --muted: #8a7f78;
+  --earth: #C4B5A5;
+  --white: #FAFAF8;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-dark: var(--cream-dark);
+  --color-black: var(--black);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-earth: var(--earth);
+  --color-white: var(--white);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Announcement bar marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Serif utility */
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* Nav underline hover */
+.nav-link {
+  position: relative;
+  letter-spacing: 0.08em;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Product image zoom */
+.product-card:hover .product-img {
+  transform: scale(1.04);
+}
+
+.product-img {
+  transition: transform 0.5s ease;
+}
+
+/* Smooth overlay fade */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.08) 0%,
+    rgba(0,0,0,0.28) 60%,
+    rgba(0,0,0,0.48) 100%
+  );
+}
